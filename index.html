@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRIGHTER LMS Advanced</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#0f172a;
+    color:white;
+}
+
+/* LOGIN */
+.login-box{
+    width:320px;
+    margin:100px auto;
+    background:#1e293b;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+}
+
+input, select{
+    width:90%;
+    padding:10px;
+    margin:10px 0;
+    border:none;
+    border-radius:5px;
+}
+
+button{
+    width:95%;
+    padding:10px;
+    background:#38bdf8;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#0ea5e9;
+}
+
+/* DASHBOARD */
+.dashboard{
+    display:none;
+    grid-template-columns:220px 1fr;
+    min-height:100vh;
+}
+
+.sidebar{
+    background:#1e293b;
+    padding:20px;
+}
+
+.sidebar h2{
+    color:#38bdf8;
+}
+
+.sidebar div{
+    padding:10px;
+    margin:10px 0;
+    background:#334155;
+    cursor:pointer;
+    border-radius:6px;
+}
+
+.sidebar div:hover{
+    background:#475569;
+}
+
+.main{
+    padding:20px;
+}
+
+/* CARDS */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+}
+
+.card{
+    background:#1e293b;
+    padding:15px;
+    border-radius:10px;
+}
+
+/* QUIZ */
+.quiz-box{
+    background:#1e293b;
+    padding:20px;
+    border-radius:10px;
+    margin-top:20px;
+}
+
+.hidden{display:none;}
+</style>
+
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div class="login-box" id="loginBox">
+    <h2>BRIGHTER LMS LOGIN</h2>
+
+    <input type="text" id="username" placeholder="Username">
+    
+    <select id="role">
+        <option value="student">Student</option>
+        <option value="teacher">Teacher</option>
+        <option value="admin">Admin</option>
+    </select>
+
+    <button onclick="login()">Login</button>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard" id="dashboard">
+
+    <div class="sidebar">
+        <h2>BRIGHTER</h2>
+
+        <div onclick="showSection('home')">Dashboard</div>
+        <div onclick="showSection('lessons')">Lessons</div>
+        <div onclick="showSection('quiz')">Quiz</div>
+        <div onclick="logout()">Logout</div>
+    </div>
+
+    <div class="main" id="main">
+
+        <!-- HOME -->
+        <div id="home">
+            <h2>Welcome to BRIGHTER LMS</h2>
+
+            <div class="cards">
+                <div class="card">Students: 120</div>
+                <div class="card">Lessons: 45</div>
+                <div class="card">Quizzes: 10</div>
+            </div>
+        </div>
+
+        <!-- LESSONS -->
+        <div id="lessons" class="hidden">
+            <h2>Lessons</h2>
+            <div class="card">
+                <h3>Math</h3>
+                <p>Algebra, Geometry, Fractions</p>
+            </div>
+
+            <div class="card">
+                <h3>Science</h3>
+                <p>Cells, Matter, Energy</p>
+            </div>
+        </div>
+
+        <!-- QUIZ -->
+        <div id="quiz" class="hidden quiz-box">
+            <h2>Quick Quiz</h2>
+
+            <p>What is 5 + 5?</p>
+
+            <button onclick="checkAnswer(10)">10</button>
+            <button onclick="checkAnswer(8)">8</button>
+            <button onclick="checkAnswer(12)">12</button>
+
+            <p id="result"></p>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+let currentUser = "";
+
+function login(){
+    let username = document.getElementById("username").value;
+    let role = document.getElementById("role").value;
+
+    if(username === ""){
+        alert("Enter username");
+        return;
+    }
+
+    currentUser = username;
+
+    document.getElementById("loginBox").style.display="none";
+    document.getElementById("dashboard").style.display="grid";
+
+    alert("Welcome " + username + " (" + role + ")");
+}
+
+function logout(){
+    location.reload();
+}
+
+function showSection(section){
+
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById("lessons").classList.add("hidden");
+    document.getElementById("quiz").classList.add("hidden");
+
+    document.getElementById(section).classList.remove("hidden");
+}
+
+function checkAnswer(answer){
+    if(answer === 10){
+        document.getElementById("result").innerHTML = "✅ Correct!";
+    } else {
+        document.getElementById("result").innerHTML = "❌ Wrong answer";
+    }
+}
+
+</script>
+
+</body>
+</html>
